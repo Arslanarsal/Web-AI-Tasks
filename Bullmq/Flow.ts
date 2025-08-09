@@ -52,6 +52,9 @@ async function main() {
                             queueName: 'grandchildrenQueueName',
                         },
                     ],
+                    opts: {
+                        failParentOnFailure: true,
+                    }
                 },
                 {
                     name: 'child-B', // Corrected: Provided a name
@@ -66,13 +69,14 @@ async function main() {
             ],
         });
 
-        console.log("Flow created successfully.");
+        console.log("Flow created successfully.", originalTree);
 
         const { job: topJob } = originalTree;
 
         const tree = await flow.getFlow({
             id: topJob.id!,
             queueName: 'topQueueName',
+            depth: 1,
         });
 
         console.log("Retrieved flow:", JSON.stringify(tree, null, 2));
