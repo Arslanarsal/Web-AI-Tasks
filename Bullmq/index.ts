@@ -1,5 +1,6 @@
 // // index.ts
 // import { Queue } from 'bullmq';
+import { array2obj } from 'bullmq';
 import IORedis from 'ioredis';
 
 // // BullMQ requires a Redis connection.
@@ -38,23 +39,5 @@ const connection = new IORedis();
 // addJobs();
 
 
-const { Queue } = require('bullmq');
-const myQueue = new Queue('my-dated-jobs', { connection });
-
-async function temp() {
-    await myQueue.upsertJobScheduler(
-        'temp',
-        {
-            every: 60000, // every minute
-            startDate: new Date('2024-10-15T00:00:00Z'), // start on October 15, 2024
-            endDate: new Date('2027-11-01T00:00:00Z'), 
-            immediately: true, // execute the first one immediately
-        },
-        {
-            name: 'timed-start-job',
-            data: { message: 'Starting later' },
-        },
-    );
-}
-temp();
+array2obj
 
